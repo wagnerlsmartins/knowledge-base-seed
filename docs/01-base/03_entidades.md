@@ -3,7 +3,7 @@ type: reference
 title: Entidades
 description: Pessoas, produtos, projetos e lugares relevantes ao objeto da KB.
 tags: [entidades, pessoas, projetos]
-timestamp: 2026-06-23
+timestamp: 2026-11-30
 related:
   - 00_mapa.md
   - 02_lexico.md
@@ -28,6 +28,29 @@ related:
 ## Produtos / ativos
 
 - **<Produto>** — <descrição curta>
+
+## Relações entre entidades
+
+Uma lista de nomes ajuda a desambiguar; o que faz um agente acertar com menos tokens é saber
+**como as entidades se ligam**. Poucos tipos centrais, com relações explícitas, valem mais do
+que muitas páginas soltas. Um esqueleto que funciona para quase todo objeto:
+
+```text
+Pessoa ──responde por──▶ Projeto ──gera──▶ Reunião ──produz──▶ Decisão
+  │                        │                                      │
+  └──pertence a──▶ Equipe  └──entrega──▶ Produto / ativo          └──altera──▶ página canônica
+```
+
+Nesta base, a relação é declarada de duas formas:
+
+- **no texto**, na linha da entidade (`responde por`, `pertence a`, `depende de`);
+- **no frontmatter**, com `related:` apontando para a nota da outra entidade. Associação
+  contextual vai em `related`; causalidade vai em `derived_from` (ver
+  [schema](../09-operacao/00_schema.md)).
+
+Teste rápido: se um agente precisasse responder "quem decide sobre X e em qual reunião isso
+foi tratado?", ele chegaria lá seguindo links, ou teria que varrer a base inteira? Se a
+resposta é varrer, falta relação, não falta conteúdo.
 
 ## Contrato para entidades operacionais
 

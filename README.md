@@ -76,7 +76,8 @@ O [`STATE.md`](STATE.md) é a leitura operacional curta. O mapa explica **o que 
 estado registra **onde ela está agora**.
 
 Antes de abrir uma PR, rode `python3 scripts/audit-kb.py`. A auditoria verifica frontmatter
-estrutural, UTF-8 na leitura e links locais. Para limites de dados e resposta a incidentes,
+estrutural, UTF-8 na leitura e links locais. Com `--stale-days 180` ela também avisa sobre
+notas sem revisão há muito tempo, a defesa barata contra apodrecimento de contexto. Para limites de dados e resposta a incidentes,
 veja a [política de segurança](.github/SECURITY.md).
 
 ## Uso esperado

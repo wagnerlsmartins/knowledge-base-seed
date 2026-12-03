@@ -3,7 +3,7 @@ type: procedure
 title: Separação de camadas e regra de promoção
 description: Quando uma KB alimenta outra — o que fica, o que sobe, o que vira ação.
 tags: [camadas, governanca, promocao]
-timestamp: 2026-06-23
+timestamp: 2026-11-30
 related:
   - ../00-comece-aqui/01_perguntas-fundamentais.md
   - 04_sistema-operacional.md
@@ -48,3 +48,19 @@ Uma informação só sobe da camada operacional para a coletiva quando tem:
 
 Promoção é **proposta via PR**, não cópia automática. Quem mantém a camada coletiva revisa e
 decide.
+
+## Limite assumido: permissão por repositório, não por linha
+
+Git não tem permissão por página, por linha ou por campo. Quem lê o repositório lê tudo, e
+quem leu uma vez tem o histórico inteiro. Por isso a separação de camadas aqui é
+**separação de repositórios**: o que não pode ser visto por um público vive em outra base,
+e não em uma seção "restrita" da mesma.
+
+Consequências práticas:
+
+- a pergunta de privacidade das [perguntas fundamentais](../00-comece-aqui/01_perguntas-fundamentais.md)
+  decide **quantos repositórios** você precisa, não só o que fica fora do Git;
+- `privacy` e `availability` no frontmatter **descrevem** o conteúdo para quem distribui;
+  não **protegem** nada por si;
+- dado que precisa de acesso granular (salário, saúde, contrato de cliente) pertence a um
+  sistema com controle de acesso de verdade, e a base recebe apenas o ponteiro.

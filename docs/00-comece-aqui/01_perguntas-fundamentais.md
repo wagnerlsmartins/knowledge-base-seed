@@ -3,7 +3,7 @@ type: guide
 title: As perguntas fundamentais
 description: Oito perguntas para responder antes de escrever a primeira linha da sua KB.
 tags: [onboarding, decisao, kickoff]
-timestamp: 2026-06-23
+timestamp: 2026-11-30
 related:
   - 02_ferramentas.md
   - 03_como-instanciar.md
@@ -58,6 +58,11 @@ Claude? Codex? Outro? Se mais de um, adote o **protocolo de identificação de m
 (trailer `Co-Authored-By:`, seção no PR, prefixo de branch `claude/*`, `codex/*`) e mantenha
 o registro vivo em [colaboração com modelos](../09-operacao/03_colaboracao-com-modelos.md).
 Ajuste o [AGENTS.md](../../AGENTS.md) para o seu objeto.
+
+Pergunte também: **qual trabalho recorrente você quer que vire fluxo, e não conversa?**
+Fechamento de ciclo, resumo de call, revisão do estado. Nomeie um ou dois. É por eles que a
+base deixa de ser lida por agentes e passa a ser operada com eles (ver
+[gatilhos](../09-operacao/04_sistema-operacional.md#gatilhos-o-que-aciona-cada-movimento)).
 
 ## 7. Frontmatter leve ou rico?
 

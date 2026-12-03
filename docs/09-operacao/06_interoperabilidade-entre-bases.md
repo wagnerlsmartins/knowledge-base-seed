@@ -3,7 +3,7 @@ type: procedure
 title: Interoperabilidade entre bases
 description: Como bases e repositórios trocam contexto sem duplicar fontes de verdade.
 tags: [interoperabilidade, canonicalidade, handoff, multiplas-bases]
-timestamp: 2026-07-25
+timestamp: 2026-11-30
 related:
   - ../01-base/03_entidades.md
   - 00_schema.md
@@ -28,6 +28,23 @@ as mudanças completas. As outras bases recebem:
 
 Duplicação literal cria divergência silenciosa. Se uma cópia for inevitável, declare quem é
 canônico e como uma correção se propaga.
+
+### Sincronizar ou apontar?
+
+Há uma escola que recomenda **sincronizar tudo** para um único sistema de contexto (CRM,
+e-mail, agenda, chat) e dar aos agentes acesso só a ele. O argumento é bom: menos pontos de
+falha, uma governança só. Esta base assume a posição oposta de propósito, por três razões:
+
+- Markdown em Git é camada **canônica e durável**, não um armazém de dados vivos; copiar
+  para dentro dele o que muda a cada hora cria divergência silenciosa;
+- o que entra no Git fica no histórico para sempre, o que torna sincronização de dado
+  sensível um risco que não vale a conveniência;
+- apontar preserva a autoridade de quem responde pela fonte.
+
+Quando a sincronização for inevitável (um export periódico, uma tabela que agentes
+precisam ler offline), trate a cópia como **derivado técnico**: declare a origem em
+`source_refs`, a cadência de atualização e quem é canônico. Um derivado nunca é corrigido
+na cópia; corrige-se a origem e a cópia é regenerada.
 
 ## Perguntas antes de distribuir
 
